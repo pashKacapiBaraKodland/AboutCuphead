@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Boldonse&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+ button{
+    position: fixed;
+    bottom: 50px;
+    right: 30px;
+    padding: 13px;
+    border-radius: 1000px;
+    border: blue solid 3px;
+ }
+ .up img{
+    color:black;
+    width:30px;
+ }
+html{
+    background-color: rgba(0, 0, 0, 0.999);
+    font-family: "Boldonse", system-ui;
+    scroll-behavior: smooth;
+    
+}
+
+nav{
+    background-color: rgba(0, 0, 0, 0.825);
+}
+a{
+    color:white;
+    text-decoration: none;
+}
+.stick {
+    width: 80%;
+    height: 5px;
+    background: black;
+}
+.menu_small_icon {
+    display: none;
+}
+
+.menu-small {
+    display: none;
+    height: 2em;
+}
+
+.menu_small_item {
+    display: none;
+}
+.header__nav{
+    height:50px
+}
+h3{
+    font-family: "Boldonse", system-ui;
+    padding:5px;
+    padding-left: 30px;
+    color:white;
+}
+.header__container{
+    display:flex;
+    align-items: center;
+    justify-content: space-around;
+}
+nav ul{
+    display:flex;
+    list-style-type: none;
+    color:white
+    
+}
+li{
+    padding: 20px;
+    font-family: "Boldonse", system-ui;
+}
+.hero{
+    background-image: url("images/section1_bg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    width:100%;
+    height:500px;
+    color:rgb(0, 0, 0);
+    
+}
+.hero h1{
+    font-family: "Boldonse", system-ui;
+    font-size: 120px;
+    padding-top: 100px;
+    padding-left: 100px;
+    margin:0px
+}
+section h2 {
+    padding: 20px;
+    font-size: 80px;
+    font-family: "Boldonse", system-ui;
+    margin:0;
+    margin-bottom: 50px;
+}
+section h3{
+    text-align: center;
+    font-size: 40px;
+    width: 400px;
+    height:300px
+}
+pre{
+    text-align: center;
+    color:white;
+}
+span{
+    font-family: "Boldonse", system-ui;
+    color:white;
+    font-size: 50px;
+    width: 400px;
+    height:300px;
+    
+}
+
+.about{
+    background-color: rgb(134, 134, 134);
+    height:100%;
+}
+.about h2 {
+    text-align: center;
+    font-size: 50px;
+}
+p {
+    
+    font-size:15px;
+    font-family: "Boldonse", system-ui;
+    letter-spacing: 1px;
+    padding:5px;
+    margin:0;
+    line-height: 30px;
+    
+}
+.lore{
+    background-color: rgb(114, 114, 114);
+}
+.lore>h2{
+    text-align: center;
+    font-size: 50px;
+}
+.lore>p{
+    font-size:15px;
+    font-family: "Boldonse", system-ui;
+    letter-spacing: 1px;
+    padding:5px
+}
+.characters{
+    background-color:white;
+    text-align: center;
+    font-size: 50px;
+    padding: 20px;
+    font-size: 80px;
+    font-family: "Boldonse", system-ui;
+    margin:0;
+    display:flex;
+    justify-content: space-around;
+    gap:10px;
+}
+.characters p{
+    text-align: left;
+    width: 800px;
+    font-size: 20px;
+}
+.characters img{
+    width:400px
+}
+.game{
+    background-color: chocolate;
+    display: flex;
+    justify-content: center;
+}
+
+.game .slider div{
+    background-color: #0003a8;
+}
+.game .slider div img{
+    width: 500px;
+    height: 325px;
+}
+canvas{
+    padding:50px;
+    background-color: rgb(255, 255, 255);
+}
+
+.bx-wrapper {
+    
+     width: 500px;
+     height: 325px;
+     
+    }
+@media (max-width: 1800px) {
+    .hero h1{
+        padding-top: 40px;
+        margin-left:200px
+    }
+    pre{
+        margin-left: 50px;
+        margin-top: 200px;
+    }
+    
+}
+@media (max-width: 1650px) {
+    .characters h2 {
+        font-size: 50px;
+    }
+    .characters img {
+        width:200px
+    }
+    .characters p {
+        width:400px
+    }
+    
+}
+@media (max-width: 1120px) {
+    .hero h1{
+        font-size: 90px;
+        padding-top: 40px;
+        margin-left:200px
+    }
+    pre{
+        margin-left: 50px;
+        margin-top: 200px;
+    }
+    
+}
+@media (max-width:960px) {
+    .hero h1{
+        padding-top: 40px;
+        margin-left:0px;
+    }
+    pre{
+        margin-left: 70px;
+        margin-top: 150px;
+    }
+    .characters img{
+        width:70px;
+    }
+    .characters h2{
+        font-size:30px;
+    }
+    .characters p{
+        font-weight: 600;
+        font-size: 12px;
+        width:250px
+    }
+    .game{
+        display: none;
+    }
+}
+@media (max-width:770px) {
+    .hero h1{
+        font-size: 90px;
+        padding-top: 80px;
+        padding-left: 50px;
+    }
+    pre{
+        margin-left: 40px;
+        margin-top: 00px;
+    }
+}
+@media (max-width:640px) {
+    .hero h1{
+        font-size: 55px;
+
+        padding-top: 80px;
+        padding-left: 50px;
+    }
+    span{
+        font-size: 35px;
+        margin-left: 40px;
+        margin-top: 00px;
+    }
+}
+@media (max-width:580px) {
+    .hero h1{
+        font-size: 55px;
+
+        padding-top: 80px;
+        padding-left: 50px;
+    }
+    span{
+        font-size: 35px;
+        margin-left: 40px;
+        margin-top: 00px;
+    }
+    nav ul li{
+        padding:15px;
+        font-size: 12px;
+    }
+    .characters{
+        justify-self: unset;
+        flex-wrap: wrap;
+    }
+    .characters img{
+        width:200px;
+    }
+    .characters h2{
+        font-size:45px;
+    }
+    .characters p{
+        font-weight: 500;
+        font-size: 20px;
+        width:250px
+    }
+}
+@media (max-width:520px) {
+    .hero h1{
+        font-size: 45px;
+
+        padding-top: 80px;
+        padding-left: 50px;
+    }
+    span{
+        font-size: 25px;
+        margin-left: 40px;
+        margin-top: 00px;
+    }
+    nav ul li{
+        padding:5px;
+        font-size: 10px;
+    }
+}
+@media (max-width:420px) {
+    .logo{
+        padding-left:0px;
+    }
+    nav ul li{
+        padding: 3px;
+        font-size: 10px;
+    }
+        .menu {
+        display: none;
+    }
+
+    .menu-small {
+        top:0;
+        transform: translateX(1000%);
+        /* transform: translateY(100px); */
+        display: flex;
+        flex-direction: column;
+        height: 900px;
+        width: 1000px;
+        padding: 0px;
+        margin:10px;
+        position: fixed;
+        background: white;
+        
+    }
+
+    .menu_small_item {
+        height: 2em;
+        display: flex;
+        padding-left:760px;
+        align-items: center;
+        color:black;
+    }
+
+    .menu_small_item:first-child {
+        padding-top: calc(50px + 2em);
+    }
+
+    .menu_small_icon {
+        position: fixed;
+        top: 1em;
+        left: 1em;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        z-index: 1;
+        justify-content: space-around;
+        align-items: center;
+        flex-direction: column;
+    }
+}
+@media (max-width:320px) {
+    .hero h1{
+        font-size: 35px;
+
+        padding-top: 80px;
+        padding-left: 50px;
+    }
+    span{
+        font-size: 15px;
+        margin-left: 40px;
+        margin-top: 00px;
+    }
+    nav ul li{
+        padding:5px;
+        font-size: 8px;
+    }
+}
