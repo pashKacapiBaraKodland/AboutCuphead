@@ -1,4 +1,3 @@
-
 /*
 let links = document.querySelectorAll('.scroll');
     let targetID; //переменная, в которую запишем id целевого элемента
@@ -33,13 +32,19 @@ let xPosEnemy = 500;
 let yPosEnemy = 100;
 let speed = 100;
 let lives = 3;
+let canHit = true; // Флаг, разрешающий попадание
+let isRespawning = false; // Флаг, чтобы не начислять очки повторно
+
 window.addEventListener('keydown', function (event){
 
         if (event.key == 'ArrowLeft' || event.key == 'a' || event.key == 'A') {xPos -= speed}
         if (event.key == 'ArrowRight' || event.key == 'd' || event.key == 'D') {xPos += speed}
         if (event.key == 'ArrowDown' || event.key == 's' || event.key == 'S') {yPos += speed}
         if (event.key == 'ArrowUp' || event.key == 'w' || event.key == 'W') {yPos -= speed}
-        if (event.key == 'e' || event.key == 'E') { attackPressed = 1; }
+        if (event.key == 'e' || event.key == 'E') { 
+            attackPressed = 1; 
+            canHit = true; // Разрешаем попадание при каждом новом нажатии
+        }
         if (xPos > 800) {
             xPos = 800
         }
@@ -80,40 +85,38 @@ function draw(){
         ctx.drawImage(caution, xPosEnemy, yPosEnemy);
     }
     
-    if (attackPressed == 1){
+    if (attackPressed == 1 && canHit && enemyAlive == 1){ // Проверяем, что враг жив
         ctx.drawImage(attack, xPos + 150, yPos + 105);
         if (xPosEnemy - xPos <= 200 && yPosEnemy - yPos <= 50){
+            // Сразу начисляем очки
+            score++;
+            
             enemyAlive = 0
+            canHit = false; // Блокируем повторное попадание
             
             setTimeout(() => {
-        if (Math.round(Math.random()) == 1){
-            
-        }
-        xPosEnemy = Math.round(Math.random() * 1000);
-        if (xPosEnemy < 200){
-            xPosEnemy = 200
-        }
-        else if (xPosEnemy > 600){
-            xPosEnemy = 600 ;
-        }
-        yPosEnemy = Math.random() * 1000 - 500;
-        if (yPosEnemy < 0){
-            yPosEnemy = 0
-        }
-        else if (yPosEnemy > 300){
-            yPosEnemy = 300 ;
-        }
-       score++
-        setTimeout(() => {
-        enemyAlive = 1
-        
-    }, 2000);
-        
-
-    }, 2000);
-
-
-            
+                // Случайное перемещение врага
+                xPosEnemy = Math.round(Math.random() * 1000);
+                if (xPosEnemy < 200){
+                    xPosEnemy = 200
+                }
+                else if (xPosEnemy > 600){
+                    xPosEnemy = 600 ;
+                }
+                yPosEnemy = Math.random() * 1000 - 500;
+                if (yPosEnemy < 0){
+                    yPosEnemy = 0
+                }
+                else if (yPosEnemy > 300){
+                    yPosEnemy = 300 ;
+                }
+                
+                setTimeout(() => {
+                    enemyAlive = 1
+                    canHit = true; // Разрешаем попадание после появления нового врага
+                }, 2000);
+                
+            }, 2000);
         }
     }
     if (xPosEnemy - xPos < 100 && xPosEnemy - xPos > -1 && yPosEnemy - yPos >= -100
@@ -121,6 +124,8 @@ function draw(){
         lives -= 1;
         xPos = 100;
         yPos = 100
+        // При столкновении сбрасываем canHit, чтобы избежать багов
+        canHit = true;
     }
         }
         else {
